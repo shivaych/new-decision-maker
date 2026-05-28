@@ -1,0 +1,18 @@
+{
+  "framework": "nextjs",
+  "crons": [
+    {
+      "path": "/api/cron/daily",
+      "schedule": "30 3 * * *"
+    },
+    {
+      "path": "/api/cron/weekly",
+      "schedule": "0 4 6,21 * *"
+    }
+  ],
+  "functions": {
+    "app/api/cron/daily/route.ts": { "maxDuration": 300 },
+    "app/api/cron/weekly/route.ts": { "maxDuration": 300 },
+    "app/api/trigger/route.ts": { "maxDuration": 300 }
+  }
+}
